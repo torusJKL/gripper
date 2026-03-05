@@ -6,6 +6,7 @@ const char *comp_active_monitor_cmds[COMP_COUNT] = {
     [COMP_NONE]     = NULL,
     [COMP_HYPRLAND] = "hyprctl monitors -j | jq -r '.[] | select(.focused) | .name'",
     [COMP_SWAY]     = "swaymsg -t get_outputs | jq -r '.[] | select(.focused)' | jq -r '.name'",
+    [COMP_MANGO]    = "mmsg -O",
 };
 
 // Commands to get the region of the active window
@@ -17,6 +18,8 @@ const char *comp_active_window_cmds[COMP_COUNT] = {
         "swaymsg -t get_tree"
         " | jq -r 'recurse(.nodes[]?, .floating_nodes[]?) | select(.focused)'"
         " | jq -r '.rect | \"\\(.x),\\(.y) \\(.width)x\\(.height)\"'",
+    [COMP_MANGO] =
+        "mmsg -x | awk '/x / {x=$3} /y / {y=$3} /width / {w=$3} /height / {h=$3} END {print x\",\"y\" \"w\"x\"h}'",
 };
 
 // Commands to get the region of all visible windows
@@ -38,6 +41,7 @@ const char *comp_windows_cmds[COMP_COUNT] = {
     [COMP_SWAY] =
         "swaymsg -t get_tree"
         " | jq -r '.. | select(.pid? and .visible?) | .rect | \"\\(.x),\\(.y) \\(.width)x\\(.height)\"'",
+    [COMP_MANGO] = NULL,
 };
 
 void _comp_print_support(Compositor compositor, FILE *stream) {
