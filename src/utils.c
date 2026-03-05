@@ -20,6 +20,7 @@ static const char *compositor_name[COMP_COUNT] = {
     [COMP_NONE]     = "Not supported",
     [COMP_HYPRLAND] = "Hyprland",
     [COMP_SWAY]     = "sway",
+    [COMP_MANGO]    = "mango",
 };
 
 static const char *mode_name[] = {

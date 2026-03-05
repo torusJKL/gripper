@@ -8,6 +8,7 @@ typedef enum {
     COMP_NONE,
     COMP_HYPRLAND,
     COMP_SWAY,
+    COMP_MANGO,
     COMP_COUNT,
 } Compositor;
 
