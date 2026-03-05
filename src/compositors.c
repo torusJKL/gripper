@@ -41,7 +41,7 @@ const char *comp_windows_cmds[COMP_COUNT] = {
     [COMP_SWAY] =
         "swaymsg -t get_tree"
         " | jq -r '.. | select(.pid? and .visible?) | .rect | \"\\(.x),\\(.y) \\(.width)x\\(.height)\"'",
-    [COMP_MANGO] = NULL,
+    [COMP_MANGO] = "mmsg -a | awk '{print $2,$3}'",
 };
 
 void _comp_print_support(Compositor compositor, FILE *stream) {
