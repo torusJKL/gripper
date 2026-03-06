@@ -156,7 +156,22 @@ Imgtype str2imgtype(const char *str) {
 }
 
 bool verify_geometry(const char *geometry) {
-    char *cmd = alloc_strf("grim -t jpeg -q 0 -g '%s' - >/dev/null", geometry).cstr;
+    const char *quality_flag = "";
+    switch (g_config->imgtype) {
+        case IMGTYPE_JPEG:
+        case IMGTYPE_JPG:
+            quality_flag = "-q 0";
+            break;
+        case IMGTYPE_PNG:
+            quality_flag = "-l 0";
+            break;
+        case IMGTYPE_PPM:
+        case IMGTYPE_NONE:
+        case IMGTYPE_COUNT:
+            break;
+    }
+    char *cmd = alloc_strf("grim -t %s %s -g '%s' - >/dev/null",
+                           imgtype2str(g_config->imgtype), quality_flag, geometry).cstr;
     if (run_cmd(cmd, NULL, 0) == -1) {
         eprintf("Invalid region format `%s`\n", geometry);
         return false;

@@ -75,8 +75,22 @@ bool start(int argc, char *argv[]) {
     // Set the output (monitor) name
     if (config.output_name != NULL) {
         // Verify if output exists
-        mp_String cmd =
-            mp_string_newf(g_alloc, "grim -t jpeg -q 0 -o %s - >/dev/null", config.output_name);
+        const char *quality_flag = "";
+        switch (config.imgtype) {
+            case IMGTYPE_JPEG:
+            case IMGTYPE_JPG:
+                quality_flag = "-q 0";
+                break;
+            case IMGTYPE_PNG:
+                quality_flag = "-l 0";
+                break;
+            case IMGTYPE_PPM:
+            case IMGTYPE_NONE:
+            case IMGTYPE_COUNT:
+                break;
+        }
+        mp_String cmd = mp_string_newf(g_alloc, "grim -t %s %s -o %s - >/dev/null",
+                                       imgtype2str(config.imgtype), quality_flag, config.output_name);
         if (run_cmd(cmd.cstr, NULL, 0) == -1) {
             eprintf("Unknown output `%s`\n", config.output_name);
             return_defer(false);
